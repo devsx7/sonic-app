@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  http: ^1.2.0
+  just_audio: ^0.9.40
 
 flutter:
   uses-material-design: true
