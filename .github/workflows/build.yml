@@ -1,0 +1,29 @@
+name: Build SONIC APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Build app
+        run: |
+          flutter create --org com.sonic --project-name sonic --platforms android sonic_build
+          cp -r app/lib/. sonic_build/lib/
+          cp app/pubspec.yaml sonic_build/pubspec.yaml
+          cd sonic_build
+          flutter pub get
+          flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sonic-apk
+          path: sonic_build/build/app/outputs/flutter-apk/app-release.apk
