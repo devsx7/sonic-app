@@ -20,6 +20,7 @@ jobs:
           flutter create --org com.sonic --project-name sonic --platforms android sonic_build
           cp -r app/lib/. sonic_build/lib/
           cp app/pubspec.yaml sonic_build/pubspec.yaml
+          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <application#' sonic_build/android/app/src/main/AndroidManifest.xml
           cd sonic_build
           flutter pub get
           flutter build apk --release
